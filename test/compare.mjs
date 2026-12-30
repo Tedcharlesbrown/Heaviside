@@ -10,6 +10,27 @@ import path from 'node:path';
 import Heaviside from '../build/heaviside.mjs';
 
 const reference = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
+// OCIO 2.5.2 studio has three of the four candidate camera spaces.
+const studio = 'ocio://studio-config-latest';
+const views = [
+  ['Rec.1886 Rec.709 - Display', 'ACES 2.0 - SDR 100 nits (Rec.709)'],
+  ['ST2084-P3-D65 - Display', 'ACES 2.0 - HDR 1000 nits (P3 D65)'],
+];
+if (!reference.some(r => r.bakes.length) ||
+    (process.argv.includes('--require-studio') && !reference.some(r => r.config === studio))) {
+  throw new Error('Missing comparison data or required studio config');
+}
+for (const { config, bakes } of reference) {
+  if (config !== studio) continue;
+  for (const source of ['S-Log3 S-Gamut3', 'ARRI LogC4', 'Apple Log']) {
+    for (const [display, view] of views) {
+      if (!bakes.some(b => b.source === source && b.display === display && b.view === view)) {
+        throw new Error(`Missing comparison: ${source} -> ${display} / ${view}`);
+      }
+    }
+  }
+}
+
 const H = await Heaviside();
 console.log(`Heaviside ${H.build()}, OCIO ${H.version()}`);
 
