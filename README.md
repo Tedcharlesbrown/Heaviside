@@ -8,9 +8,12 @@ display and view into a 3D LUT. Nothing is sent anywhere; the config is read fro
 
 It is a LUT baker, not a pixel pipeline. OCIO runs on the CPU for the few milliseconds a bake
 takes, and the result goes to whatever already draws the picture (a WebGPU or WebGL shader).
-It was written for [Nearside](https://github.com/Tedcharlesbrown/Nearside), which will use it that way.
+[Nearside](https://github.com/Tedcharlesbrown/Nearside) uses Heaviside for OCIO view LUTs.
+Its `heaviside.json` pins the release tag and SHA-256 of both files.
 
-Status: working build, not yet published. OCIO 2.5.2.
+[Release 26.1015.1448](https://github.com/Tedcharlesbrown/Heaviside/releases/tag/26.1015.1448)
+ships OpenColorIO 2.5.2. Download `heaviside.mjs` and `heaviside.wasm` together and
+keep them in the same directory.
 
 ## Use
 
@@ -82,7 +85,8 @@ Compares bakes against PyOpenColorIO.
 ```
 pip install opencolorio
 python test/reference.py reference.json ocio://studio-config-latest path/to/other.ocio
-node test/compare.mjs reference.json
+node test/compare.mjs reference.json --require-studio
+node test/missing.mjs reference.json
 ```
 
 Measured on Windows against PyOpenColorIO 2.5.2:
@@ -96,6 +100,14 @@ library's SSE approximations, which this build does not use.
 
 Timing in Node on a laptop: config load 20 to 40 ms, a 65-point bake 20 to 90 ms. The first
 bake that touches a large LUT file takes about 0.75 s while OCIO reads it.
+
+## Status (2027-01-01)
+
+- **Built and published:** see the [releases](https://github.com/Tedcharlesbrown/Heaviside/releases). Nearside's `heaviside.json` pins `26.1015.1448`.
+- **Proven:** the comparison under [Test](#test), run on every release. In a browser it is proven only through Nearside's own use.
+- **Open:** the cause of the larger worst case above.
+- **Releasing:** every merge into `main` publishes a release. Nearside changes only when its pin is changed.
+- **Decisions, open list:** no separate files yet.
 
 ## License
 
