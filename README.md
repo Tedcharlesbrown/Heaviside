@@ -8,9 +8,12 @@ display and view into a 3D LUT. Nothing is sent anywhere; the config is read fro
 
 It is a LUT baker, not a pixel pipeline. OCIO runs on the CPU for the few milliseconds a bake
 takes, and the result goes to whatever already draws the picture (a WebGPU or WebGL shader).
-It was written for [Nearside](https://github.com/Tedcharlesbrown/Nearside), which will use it that way.
+[Nearside](https://github.com/Tedcharlesbrown/Nearside) uses Heaviside for OCIO view LUTs.
+Its `heaviside.json` pins the release tag and SHA-256 of both files.
 
-Status: working build, not yet published. OCIO 2.5.2.
+[Release 26.1015.1448](https://github.com/Tedcharlesbrown/Heaviside/releases/tag/26.1015.1448)
+ships OpenColorIO 2.5.2. Download `heaviside.mjs` and `heaviside.wasm` together and
+keep them in the same directory.
 
 ## Use
 
