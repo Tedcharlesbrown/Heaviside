@@ -97,6 +97,14 @@ library's SSE approximations, which this build does not use.
 Timing in Node on a laptop: config load 20 to 40 ms, a 65-point bake 20 to 90 ms. The first
 bake that touches a large LUT file takes about 0.75 s while OCIO reads it.
 
+## Status (2027-01-01)
+
+- **Built and published:** two releases, `26.1015.1435` and `26.1015.1448`. Nearside's `heaviside.json` pins the second.
+- **Proven:** the comparison under [Test](#test), run on every release. In a browser it is proven only through Nearside's own use.
+- **Open:** the cause of the larger worst case above. Pull requests 1 (this page's opening lines) and 2 (stricter
+  comparison) wait to be merged; every merge into `main` publishes a release.
+- **Decisions, open list:** no separate files yet.
+
 ## License
 
 BSD-3-Clause, the same as OpenColorIO. See [LICENSE](LICENSE). OpenColorIO and its
