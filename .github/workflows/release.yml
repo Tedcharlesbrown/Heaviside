@@ -49,7 +49,8 @@ jobs:
         run: |
           pip install opencolorio==2.5.2
           python test/reference.py reference.json ocio://studio-config-latest
-          node test/compare.mjs reference.json
+          node test/compare.mjs reference.json --require-studio
+          node test/missing.mjs reference.json
 
       - name: Checksums
         working-directory: build

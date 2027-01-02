@@ -85,7 +85,8 @@ Compares bakes against PyOpenColorIO.
 ```
 pip install opencolorio
 python test/reference.py reference.json ocio://studio-config-latest path/to/other.ocio
-node test/compare.mjs reference.json
+node test/compare.mjs reference.json --require-studio
+node test/missing.mjs reference.json
 ```
 
 Measured on Windows against PyOpenColorIO 2.5.2:
