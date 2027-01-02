@@ -103,10 +103,10 @@ bake that touches a large LUT file takes about 0.75 s while OCIO reads it.
 
 ## Status (2027-01-01)
 
-- **Built and published:** two releases, `26.1015.1435` and `26.1015.1448`. Nearside's `heaviside.json` pins the second.
+- **Built and published:** see the [releases](https://github.com/Tedcharlesbrown/Heaviside/releases). Nearside's `heaviside.json` pins `26.1015.1448`.
 - **Proven:** the comparison under [Test](#test), run on every release. In a browser it is proven only through Nearside's own use.
-- **Open:** the cause of the larger worst case above. Pull requests 1 (this page's opening lines) and 2 (stricter
-  comparison) wait to be merged; every merge into `main` publishes a release.
+- **Open:** the cause of the larger worst case above.
+- **Releasing:** every merge into `main` publishes a release. Nearside changes only when its pin is changed.
 - **Decisions, open list:** no separate files yet.
 
 ## License
